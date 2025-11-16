@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>My Orders</h2>
+  {% if orders %}
+    <ul class="orders">
+      {% for o in orders %}
+        <li>
+          <a href="{{ url_for('order_detail', order_id=o.id) }}">Order #{{ o.id }}</a>
+          — {{ o.status }} — placed {{ o.created_at.strftime('%Y-%m-%d %H:%M') }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No orders yet. <a href="{{ url_for('place_order') }}">Place one now</a>.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Campus Swift{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Welcome to Campus Swift</h1>
+        <p class="hero-subtitle">Fast, reliable delivery service for your campus needs</p>
+        
+        {% if not current_user.is_authenticated %}
+            <div class="hero-buttons">
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+            </div>
+        {% else %}
+            <div class="hero-buttons">
+                {% if current_user.is_admin %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary">Admin Dashboard</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">View My Orders</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="features-grid">
+        <div class="feature-card">
+            <i class="fas fa-shipping-fast"></i>
+            <h3>Fast Delivery</h3>
+            <p>Get your items delivered across campus in record time</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-clock"></i>
+            <h3>24/7 Service</h3>
+            <p>Order anytime, anywhere on campus</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Secure & Reliable</h3>
+            <p>Your orders are safe with our trusted delivery system</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

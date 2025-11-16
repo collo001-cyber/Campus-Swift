@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Campus Swift{% endblock %}
+
+{% block content %}
+<div class="admin-header">
+    <h1>Admin Dashboard - Order Management</h1>
+    <p>Review and manage all customer orders</p>
+</div>
+
+<div class="admin-stats">
+    <div class="stat-card">
+        <h3>Total Orders</h3>
+        <p class="stat-number">{{ orders|length }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Pending</h3>
+        <p class="stat-number">{{ orders|selectattr("status", "equalto", "Pending")|list|length }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Completed</h3>
+        <p class="stat-number">{{ orders|selectattr("status", "equalto", "Completed")|list|length }}</p>
+    </div>
+</div>
+
+<div class="orders-table-container">
+    <table class="orders-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Order Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.username }}</td>
+                <td>{{ order.item_name }}</td>
+                <td>{{ order.quantity }}</td>
+                <td>${{ "%.2f"|format(order.total_price) }}</td>
+                <td>
+                    <span class="status-badge {{ order.status|lower }}">{{ order.status }}</span>
+                </td>
+                <td>{{ order.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('update_order_status', order_id=order.id) }}" class="status-form">
+                        <select name="status" class="status-select" onchange="this.form.submit()">
+                            <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                            <option value="Processing" {% if order.status == 'Processing' %}selected{% endif %}>Processing</option>
+                            <option value="Shipped" {% if order.status == 'Shipped' %}selected{% endif %}>Shipped</option>
+                            <option value="Completed" {% if order.status == 'Completed' %}selected{% endif %}>Completed</option>
+                            <option value="Cancelled" {% if order.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                        </select>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    {% if not orders %}
+    <div class="empty-state">
+        <i class="fas fa-clipboard-list"></i>
+        <h3>No orders yet</h3>
+        <p>Orders will appear here when customers place them.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

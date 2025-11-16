@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Campus Swift{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Login to Campus Swift</h2>
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required class="form-input">
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required class="form-input">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+        <p class="auth-link">
+            Don't have an account? <a href="{{ url_for('register') }}">Register here</a>
+        </p>
+        
+        <!-- Demo Admin Credentials -->
+        <div class="demo-credentials">
+            <h4>Demo Admin Access:</h4>
+            <p>Username: <strong>admin</strong></p>
+            <p>Password: <strong>admin123</strong></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
